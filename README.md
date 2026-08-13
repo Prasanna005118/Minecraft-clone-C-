@@ -24,10 +24,10 @@ of Mojang Studios; this project uses only CC0-licensed texture assets.
 
 ## Build
 
-Dependencies (Debian/Ubuntu package names):
+Dependencies (Arch/Cachy package names):
 
 ```sh
-sudo apt install cmake g++ libsdl2-dev libsdl2-ttf-dev libglew-dev libpng-dev
+sudo pacman -S cmake gcc sdl2 sdl2_ttf glew libpng
 ```
 
 Build and run:
