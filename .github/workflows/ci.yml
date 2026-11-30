@@ -14,7 +14,7 @@ jobs:
       - name: Install native dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake g++ pkg-config libsdl2-dev libsdl2-ttf-dev libglew-dev libgl-dev libpng-dev libglm-dev
+          sudo apt-get install -y cmake g++ pkg-config libsdl2-dev libsdl2-ttf-dev libglew-dev libgl-dev libpng-dev libglm-dev xvfb libgl1-mesa-dri
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_BENCHMARKS=ON
       - name: Build
@@ -22,4 +22,4 @@ jobs:
       - name: Run physics tests
         run: ctest --test-dir build --output-on-failure
       - name: Run engine benchmarks
-        run: ./build/engine-benchmarks
+        run: xvfb-run -a ./build/engine-benchmarks
