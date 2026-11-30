@@ -50,7 +50,7 @@ std::uint64_t countVisibleFaces(const World &world) {
 
 int main() {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        std::cerr << "SDL video initialization failed: " << SDL_GetError() << '\\n';
+        std::cerr << "SDL video initialization failed: " << SDL_GetError() << '\n';
         return 1;
     }
 
@@ -60,14 +60,14 @@ int main() {
         "engine-benchmarks", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
         64, 64, SDL_WINDOW_OPENGL | SDL_WINDOW_HIDDEN);
     if (!window) {
-        std::cerr << "OpenGL benchmark window creation failed: " << SDL_GetError() << '\\n';
+        std::cerr << "OpenGL benchmark window creation failed: " << SDL_GetError() << '\n';
         SDL_Quit();
         return 1;
     }
 
     SDL_GLContext context = SDL_GL_CreateContext(window);
     if (!context) {
-        std::cerr << "OpenGL context creation failed: " << SDL_GetError() << '\\n';
+        std::cerr << "OpenGL context creation failed: " << SDL_GetError() << '\n';
         SDL_DestroyWindow(window);
         SDL_Quit();
         return 1;
@@ -77,7 +77,7 @@ int main() {
     const GLenum glewStatus = glewInit();
     if (glewStatus != GLEW_OK) {
         std::cerr << "GLEW initialization failed: "
-                  << reinterpret_cast<const char *>(glewGetErrorString(glewStatus)) << '\\n';
+                  << reinterpret_cast<const char *>(glewGetErrorString(glewStatus)) << '\n';
         SDL_GL_DeleteContext(context);
         SDL_DestroyWindow(window);
         SDL_Quit();
@@ -120,13 +120,13 @@ int main() {
     } // Destroy chunk GPU buffers while the GL context is still current.
 
     std::cout << std::fixed << std::setprecision(3)
-              << "world_generation_mean_ms=" << generationMs / repetitions << '\\n'
-              << "chunk_mesh_build_and_upload_ms=" << meshBuildMs << '\\n'
-              << "visible_faces=" << visibleFaces << '\\n'
-              << "collision_updates=" << collisionSteps << '\\n'
-              << "collision_total_ms=" << collisionMs << '\\n'
+              << "world_generation_mean_ms=" << generationMs / repetitions << '\n'
+              << "chunk_mesh_build_and_upload_ms=" << meshBuildMs << '\n'
+              << "visible_faces=" << visibleFaces << '\n'
+              << "collision_updates=" << collisionSteps << '\n'
+              << "collision_total_ms=" << collisionMs << '\n'
               << "collision_us_per_update="
-              << (collisionMs * 1000.0 / collisionSteps) << '\\n';
+              << (collisionMs * 1000.0 / collisionSteps) << '\n';
 
     SDL_GL_DeleteContext(context);
     SDL_DestroyWindow(window);
