@@ -18,9 +18,7 @@ pkg_check_modules(PNG REQUIRED IMPORTED_TARGET libpng)
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
 
 add_executable(minecraft-clone ${SOURCES})
-
 target_include_directories(minecraft-clone PRIVATE ${CMAKE_SOURCE_DIR}/src)
-
 target_link_libraries(minecraft-clone PRIVATE
     PkgConfig::SDL2
     PkgConfig::SDL2_TTF
@@ -29,7 +27,6 @@ target_link_libraries(minecraft-clone PRIVATE
     PkgConfig::PNG
     ${CMAKE_DL_LIBS}
 )
-
 target_compile_options(minecraft-clone PRIVATE -Wall -Wextra)
 
 include(CTest)
@@ -40,11 +37,22 @@ if(BUILD_TESTING)
       src/World/Chunk.cpp
       src/World/World.cpp)
   target_include_directories(physics-tests PRIVATE ${CMAKE_SOURCE_DIR}/src)
-  target_link_libraries(physics-tests PRIVATE
-      PkgConfig::GLEW
-      PkgConfig::GL)
+  target_link_libraries(physics-tests PRIVATE PkgConfig::GLEW PkgConfig::GL)
   target_compile_options(physics-tests PRIVATE -Wall -Wextra)
   add_test(NAME physics-tests COMMAND physics-tests)
+endif()
+
+option(BUILD_BENCHMARKS "Build deterministic CPU-side engine benchmarks" ON)
+if(BUILD_BENCHMARKS)
+  add_executable(engine-benchmarks
+      benchmarks/EngineBenchmarks.cpp
+      src/Physics/Physics.cpp
+      src/World/WorldGenerator.cpp
+      src/World/Chunk.cpp
+      src/World/World.cpp)
+  target_include_directories(engine-benchmarks PRIVATE ${CMAKE_SOURCE_DIR}/src)
+  target_link_libraries(engine-benchmarks PRIVATE PkgConfig::GLEW PkgConfig::GL)
+  target_compile_options(engine-benchmarks PRIVATE -O2 -Wall -Wextra)
 endif()
 
 add_custom_command(TARGET minecraft-clone POST_BUILD
