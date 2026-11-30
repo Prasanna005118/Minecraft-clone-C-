@@ -1,3 +1,6 @@
 build/
+cmake-build-*/
 *.o
 *.obj
+*.mp4
+*.mkv

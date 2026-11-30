@@ -9,7 +9,7 @@
 class Input;
 class TextureAtlas;
 struct SDL_Window;
-using TTF_Font = struct TTF_Font;
+typedef struct _TTF_Font TTF_Font;
 
 class UI {
 public:
