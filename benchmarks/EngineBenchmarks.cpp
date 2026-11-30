@@ -48,16 +48,20 @@ std::uint64_t countVisibleFaces(const World &world) {
 } // namespace
 
 int main() {
-    World world;
     WorldGenerator generator;
     constexpr int repetitions = 3;
 
     double generationMs = 0.0;
     for (int i = 0; i < repetitions; ++i) {
-        World sample;
-        generationMs += milliseconds([&] { generator.generate(sample); });
-        if (i == repetitions - 1) world = std::move(sample);
+        generationMs += milliseconds([&] {
+            World sample;
+            generator.generate(sample);
+        });
     }
+
+    // Build a separate stable world for the face-scan and collision workloads.
+    World world;
+    generator.generate(world);
 
     std::uint64_t visibleFaces = 0;
     const double meshingScanMs = milliseconds([&] {
