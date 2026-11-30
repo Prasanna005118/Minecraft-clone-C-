@@ -51,7 +51,7 @@ if(BUILD_BENCHMARKS)
       src/World/Chunk.cpp
       src/World/World.cpp)
   target_include_directories(engine-benchmarks PRIVATE ${CMAKE_SOURCE_DIR}/src)
-  target_link_libraries(engine-benchmarks PRIVATE PkgConfig::GLEW PkgConfig::GL)
+  target_link_libraries(engine-benchmarks PRIVATE PkgConfig::SDL2 PkgConfig::GLEW PkgConfig::GL)
   target_compile_options(engine-benchmarks PRIVATE -O2 -Wall -Wextra)
 endif()
 
