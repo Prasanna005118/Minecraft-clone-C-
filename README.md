@@ -21,7 +21,7 @@ Not affiliated with Mojang Studios. The Minecraft name and likeness are trademar
 Arch/CachyOS dependencies:
 
 ```sh
-sudo pacman -S cmake gcc pkgconf sdl2 sdl2_ttf glew libglvnd libpng
+sudo pacman -S cmake gcc pkgconf sdl2 sdl2_ttf glew libglvnd libpng glm
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
@@ -29,7 +29,7 @@ cmake --build build --parallel
 Ubuntu/Debian dependencies:
 
 ```sh
-sudo apt-get install cmake g++ pkg-config libsdl2-dev libsdl2-ttf-dev libglew-dev libgl-dev libpng-dev
+sudo apt-get install cmake g++ pkg-config libsdl2-dev libsdl2-ttf-dev libglew-dev libgl-dev libpng-dev libglm-dev
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
